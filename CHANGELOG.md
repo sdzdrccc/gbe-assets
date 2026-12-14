@@ -19,6 +19,11 @@
 
 ## [未发布]
 
+## [0.9.7] - 2026-12-15
+
+### 变更
+- 端口台账：登记 qiuyuan 9900 段（9900 服务端 / 9901 admin dev / 9902 admin preview / 9903 UE 官方 MCP），qiuyuan-game-ws 8080 → 9900；真源迁至 qiuyuan-dalu 仓库根 ports.conf
+
 ## [0.9.6] - 2026-10-27
 
 ### 变更

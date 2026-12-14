@@ -1,7 +1,7 @@
 {
   "$comment": "★ 全项目端口【唯一真源】（CONVENTIONS §18）。gbe-studio/bridges/registry.json 是从本文件生成/校验的只读视图，禁止成为第二真源。修改端口只改这里，然后跑 studio 的 `node bridges/sync-ports.js`。",
   "ports_version": "1",
-  "updated_at": "2026-10-17",
+  "updated_at": "2026-12-15",
   "owner": "gbe-assets",
   "ports": [
     {
@@ -74,12 +74,39 @@
     },
     {
       "id": "qiuyuan-game-ws",
-      "port": 8080,
+      "port": 9900,
       "protocol": "http",
       "owner": "qiuyuan-dalu",
       "purpose": "虬渊大陆游戏服务端 qydalud —— 客户端 WS（/ws）＋ GM 后台 REST（/api/stats · /api/gm/config）",
       "required": true,
-      "note": "★ 登记而非新设：该端口自 2026-10-01 起实际在用（dalu docs/M1-IMPLEMENTATION.md：\n★ 原 8000 让给 UE MCP 后改 8080），此前**从未进本真源** ⇒ 属账实不符，X-0050 补齐。\n★ 改端口只改这里，然后同步 dalu 的 `QYD_LISTEN` 与客户端 `UQYDNetConfig` 默认地址。"
+      "note": "★ 2026-12-15 从 8080 整体挪到 9900。qiuyuan-dalu 自用端口统一 9900 段：\n★ 9900 服务端 / 9901 admin dev / 9902 admin preview / 9903 UE 官方 MCP。\n★ 端口真源已移到 qiuyuan-dalu 仓库根 `ports.conf`；本台账同步登记。\n★ 改端口只改那里，然后同步 UE 的 DefaultGame.ini / QYDNetClient.h；官方 MCP 还要同步 EditorPerProjectUserSettings.ini。"
+    },
+    {
+      "id": "qiuyuan-admin-dev",
+      "port": 9901,
+      "protocol": "http",
+      "owner": "qiuyuan-dalu",
+      "purpose": "虬渊大陆 GM 后台 Vite dev server（npm run dev）",
+      "required": true,
+      "note": "★ 2026-12-15 从 5173 挪到 9901。端口真源：qiuyuan-dalu 仓库根 `ports.conf`。"
+    },
+    {
+      "id": "qiuyuan-admin-preview",
+      "port": 9902,
+      "protocol": "http",
+      "owner": "qiuyuan-dalu",
+      "purpose": "虬渊大陆 GM 后台 Vite preview（npm run preview）",
+      "required": false,
+      "note": "★ 2026-12-15 从 4173 挪到 9902。端口真源：qiuyuan-dalu 仓库根 `ports.conf`。"
+    },
+    {
+      "id": "qiuyuan-ue-mcp-official",
+      "port": 9903,
+      "protocol": "http",
+      "owner": "qiuyuan-dalu",
+      "purpose": "UE 编辑器官方 MCP 插件（本工程 ModelContextProtocol，HTTP /mcp）",
+      "required": false,
+      "note": "★ 2026-12-15 从引擎默认 8000 挪到 9903（只对 qiuyuan-dalu 的编辑器生效）。\n★ 配置在 ue-client/Saved/Config/WindowsEditor/EditorPerProjectUserSettings.ini（本机生效、通常不入库）。\n★ 改端口要重启编辑器；gbe-studio 的通用 8000 保留位不受影响。"
     },
     {
       "id": "gbe-assets-api",
